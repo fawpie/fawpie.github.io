@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>fawpie — Galaxy Tab S9 FE+ (SM-X610) GSI Toolkit, Cherry Kernel & Android Tools</title>
+<meta name="description" content="Official developer page of fawpie. Download the SM-X610 GSI All-in-One Toolkit (Bootloop & Wi-Fi panic fix, Native Dolby Atmos, Auto Game Mode, 90Hz smoothness, SBWC video fix), Cherry Kernel for Samsung Galaxy Tab S9 FE+, and Tulpar DPI.">
+<meta name="keywords" content="fawpie, Samsung Galaxy Tab S9 FE+, SM-X610, gts9fepwifi, Exynos 1380, GSI fixes, LineageOS 22.2, KernelSU Next, Magisk, Dolby Atmos GSI, Cherry Kernel, Bootloop fix, Black screen fix, TikTok SBWC freeze fix, Tulpar DPI">
+<meta name="author" content="fawpie">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://fawpie.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fawpie.github.io/">
+<meta property="og:title" content="fawpie — Samsung Galaxy Tab S9 FE+ (SM-X610) GSI Toolkit & Kernel Projects">
+<meta property="og:description" content="All-in-One GSI Toolkit with 8-language WebUI, Bootloop & Wi-Fi panic fix, Native Dolby Atmos, Event-Driven Auto Game Mode, Cherry Kernel & Android tools.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="fawpie — SM-X610 GSI Toolkit & Android Developer">
+<meta name="twitter:description" content="Galaxy Tab S9 FE+ (SM-X610) GSI All-in-One Toolkit, Cherry Kernel, Tulpar DPI and Android tools.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "name": "fawpie",
+      "url": "https://fawpie.github.io/",
+      "sameAs": [
+        "https://github.com/fawpie"
+      ],
+      "jobTitle": "Android Kernel & GSI Developer",
+      "knowsAbout": ["Android GSI", "Samsung Galaxy Tab S9 FE+", "SM-X610", "Exynos 1380", "Linux Kernel", "KernelSU Next", "Magisk", "Dolby Atmos"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SM-X610 GSI All-in-One Toolkit",
+      "operatingSystem": "Android 15, Android 16",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "1.2.0",
+      "url": "https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "downloadUrl": "https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes/releases/latest",
+      "author": {
+        "@type": "Person",
+        "name": "fawpie"
+      },
+      "description": "All-in-One KernelSU Next / Magisk module with an 8-language WebUI for Samsung Galaxy Tab S9 FE+ Wi-Fi (SM-X610): Bootloop & Wi-Fi panic fix, native Samsung Dolby Atmos, event-driven Auto Game Mode with visual app picker, 90Hz landscape smoothness, and Exynos SBWC video fix."
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f172a;
+    --surface-2: #16213a;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b82f6;
+    --blue-soft: rgba(59, 130, 246, 0.15);
+    --purple: #a855f7;
+    --purple-soft: rgba(168, 85, 247, 0.16);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 15% 0%, rgba(59,130,246,0.16), transparent 42%),
+                radial-gradient(circle at 85% 10%, rgba(168,85,247,0.14), transparent 38%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+
+  nav {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 34px;
+  }
+  .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+  .logo-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 12px var(--blue); }
+  .nav-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .nav-btn {
+    padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); font-size: 0.84rem; font-weight: 600; color: var(--text); transition: 0.15s;
+  }
+  .nav-btn:hover { border-color: var(--blue); background: var(--surface-2); }
+  .lang-btn { cursor: pointer; background: var(--blue-soft); border-color: rgba(59,130,246,0.45); color: #93c5fd; }
+
+  .hero { margin-bottom: 36px; }
+  .eyebrow {
+    display: inline-block; font-size: 0.78rem; font-weight: 700; color: #93c5fd;
+    background: var(--blue-soft); border: 1px solid rgba(59,130,246,0.35);
+    padding: 4px 11px; border-radius: 999px; margin-bottom: 14px;
+  }
+  h1 { margin: 0 0 12px; font-size: clamp(1.85rem, 4.2vw, 2.7rem); line-height: 1.15; letter-spacing: -0.03em; }
+  .lead { margin: 0 0 22px; color: var(--muted); font-size: 1.02rem; max-width: 720px; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+    border-radius: 12px; background: var(--blue); color: #fff; font-weight: 700; font-size: 0.9rem;
+    box-shadow: 0 8px 24px rgba(59,130,246,0.32); transition: 0.15s;
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px;
+    border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); font-weight: 700; font-size: 0.9rem; transition: 0.15s;
+  }
+  .btn-secondary:hover { border-color: rgba(148,163,184,0.45); background: var(--surface-2); }
+
+  .featured {
+    background: linear-gradient(145deg, rgba(15,23,42,0.95), rgba(22,33,58,0.85));
+    border: 1px solid rgba(59,130,246,0.38); border-radius: 18px; padding: 22px;
+    margin-bottom: 32px; box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+  }
+  .feat-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .feat-head h2 { margin: 0; font-size: 1.32rem; }
+  .badge {
+    font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--green-soft); color: #86efac; border: 1px solid rgba(34,197,94,0.35);
+  }
+  .feat-desc { color: var(--muted); margin: 0 0 16px; font-size: 0.93rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 9px;
+    background: rgba(15,23,42,0.8); border: 1px solid var(--border); color: #cbd5e1;
+  }
+  .pill.purple { background: var(--purple-soft); border-color: rgba(168,85,247,0.4); color: #e9d5ff; }
+  .pill.blue { background: var(--blue-soft); border-color: rgba(59,130,246,0.4); color: #bfdbfe; }
+
+  .sec-title { font-size: 1.15rem; margin: 0 0 14px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 14px; margin-bottom: 34px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: 0.15s;
+  }
+  .card:hover { border-color: rgba(59,130,246,0.48); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 7px; font-size: 1.02rem; }
+  .card p { margin: 0 0 14px; color: var(--muted); font-size: 0.87rem; }
+  .card-link { font-size: 0.84rem; font-weight: 700; color: #93c5fd; }
+
+  footer {
+    border-top: 1px solid var(--border); padding-top: 20px; color: var(--muted);
+    font-size: 0.83rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo"><span class="logo-dot"></span>fawpie</div>
+    <div class="nav-links">
+      <a class="nav-btn" href="https://github.com/fawpie" rel="me">GitHub Profile</a>
+      <a class="nav-btn" href="https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes/releases/latest" data-en="Latest Release" data-tr="Son Sürüm">Latest Release</a>
+      <button class="nav-btn lang-btn" id="langToggle" onclick="toggleLang()">🇹🇷 Türkçe</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="eyebrow" data-en="Android Kernel, GSI & System Developer" data-tr="Android Kernel, GSI ve Sistem Geliştiricisi">Android Kernel, GSI &amp; System Developer</span>
+    <h1 data-en="Samsung Galaxy Tab S9 FE+ (SM-X610) GSI Toolkit &amp; Android Projects" data-tr="Samsung Galaxy Tab S9 FE+ (SM-X610) GSI Toolkit &amp; Android Projeleri">Samsung Galaxy Tab S9 FE+ (SM-X610) GSI Toolkit &amp; Android Projects</h1>
+    <p class="lead" data-en="Open-source kernel builds, hardware-verified GSI fixes, native Samsung Dolby Atmos enablers, and zero-overhead tools for Exynos 1380 (SM-X610 / gts9fepwifi) and Android devices." data-tr="Samsung Galaxy Tab S9 FE+ (SM-X610 / Exynos 1380) için donanımda test edilmiş GSI düzeltmeleri, gerçek Dolby Atmos desteği, Cherry Kernel ve açık kaynaklı Android araçları.">Open-source kernel builds, hardware-verified GSI fixes, native Samsung Dolby Atmos enablers, and zero-overhead tools for Exynos 1380 (SM-X610 / gts9fepwifi) and Android devices.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes/releases/latest" data-en="⬇ Download SM-X610 GSI Toolkit v3.0.0" data-tr="⬇ SM-X610 GSI Toolkit v3.0.0 İndir">⬇ Download SM-X610 GSI Toolkit v3.0.0</a>
+      <a class="btn-secondary" href="https://github.com/fawpie" rel="me" data-en="View GitHub Profile →" data-tr="GitHub Profilime Git →">View GitHub Profile →</a>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="feat-head">
+      <h2>⭐ SM-X610 GSI All-in-One Toolkit (v1.2.0)</h2>
+      <span class="badge" data-en="KernelSU Next &amp; Magisk • 8-Language WebUI" data-tr="KernelSU Next &amp; Magisk • 8 Dilli WebUI">KernelSU Next &amp; Magisk • 8-Language WebUI</span>
+    </div>
+    <p class="feat-desc" data-en="A single flashable module that solves every major GSI issue on the Galaxy Tab S9 FE+ Wi-Fi (SM-X610) running Android 15 / 16+ GSIs (LineageOS 22.2, crDroid, Evolution X) and provides an interactive offline WebUI control panel." data-tr="Galaxy Tab S9 FE+ Wi-Fi (SM-X610) üzerinde Android 15 / 16+ GSI ROM'lardaki (LineageOS 22.2, crDroid, Evolution X) tüm kronik sorunları tek modülde çözen ve 8 dilli kontrol paneli (WebUI) sunan hepsi-bir-arada paket.">A single flashable module that solves every major GSI issue on the Galaxy Tab S9 FE+ Wi-Fi (SM-X610) running Android 15 / 16+ GSIs (LineageOS 22.2, crDroid, Evolution X) and provides an interactive offline WebUI control panel.</p>
+    <div class="pills">
+      <span class="pill blue">Bootloop &amp; 20s Black Screen Fix</span>
+      <span class="pill blue">Wi-Fi Boot Panic Fix</span>
+      <span class="pill purple">Native Samsung Dolby Atmos (DAX3)</span>
+      <span class="pill">0% CPU Auto Game Mode + App Picker</span>
+      <span class="pill">Himax Corner Touch Deadzone Fix</span>
+      <span class="pill">USB Charge Pause (USB Ethernet Safe)</span>
+      <span class="pill">TikTok / HEVC SBWC Video Freeze Fix</span>
+      <span class="pill">90Hz Landscape Smoothness</span>
+      <span class="pill">Adaptive Auto-Brightness</span>
+      <span class="pill">Hotspot TTL 65</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes" data-en="Open Repository &amp; Guide" data-tr="Repoyu ve Rehberi Aç">Open Repository &amp; Guide</a>
+      <a class="btn-secondary" href="https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes/releases/latest" data-en="Download ZIP &amp; Checksums" data-tr="ZIP İndir ve SHA256">Download ZIP &amp; Checksums</a>
+    </div>
+  </section>
+
+  <h2 class="sec-title" data-en="More Open-Source Projects" data-tr="Diğer Açık Kaynak Projelerim">More Open-Source Projects</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/fawpie/cherry-kernel-sm-x610">
+      <div>
+        <h3>🍒 Cherry Kernel (SM-X610)</h3>
+        <p data-en="Custom Linux 5.15 kernel with multi-choice TWRP installer, KernelSU Next &amp; Magisk support for Galaxy Tab S9 FE+ Wi-Fi (One UI 7.0 &amp; GSIs)." data-tr="Galaxy Tab S9 FE+ Wi-Fi (One UI 7.0 ve GSI) için KernelSU Next &amp; Magisk destekli, çok seçenekli TWRP kuruculu özel Linux 5.15 kerneli.">Custom Linux 5.15 kernel with multi-choice TWRP installer, KernelSU Next &amp; Magisk support for Galaxy Tab S9 FE+ Wi-Fi (One UI 7.0 &amp; GSIs).</p>
+      </div>
+      <span class="card-link">github.com/fawpie/cherry-kernel-sm-x610 →</span>
+    </a>
+
+    <a class="card" href="https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes/tree/main/sepolicy-a16-fix">
+      <div>
+        <h3>🛡️ Android 16+ SEPolicy Fix (SM-X610)</h3>
+        <p data-en="TWRP flashable ZIP and Python PC patcher fixing the plat_sepolicy vs vendor_sepolicy /bus/usb/devices bootloop on Android 16+ GSIs." data-tr="Android 16+ GSI ROM'larda açılışta TWRP'ye atmaya yol açan SEPolicy genfscon çakışmasını çözen TWRP ZIP ve PC yamalayıcısı.">TWRP flashable ZIP and Python PC patcher fixing the plat_sepolicy vs vendor_sepolicy /bus/usb/devices bootloop on Android 16+ GSIs.</p>
+      </div>
+      <span class="card-link">sepolicy-a16-fix →</span>
+    </a>
+
+    <a class="card" href="https://github.com/fawpie/tulpar-dpi">
+      <div>
+        <h3>🌐 Tulpar DPI</h3>
+        <p data-en="Local DPI compatibility and DNS utility built for both Windows and Android devices." data-tr="Windows ve Android için geliştirilmiş yerel DPI bağlantı uyumluluğu ve DNS aracı.">Local DPI compatibility and DNS utility built for both Windows and Android devices.</p>
+      </div>
+      <span class="card-link">github.com/fawpie/tulpar-dpi →</span>
+    </a>
+
+    <a class="card" href="https://github.com/fawpie/android_debloater">
+      <div>
+        <h3>🧹 Android Debloater</h3>
+        <p data-en="Clean Android debloating utility with built-in ADB platform tools for quick system cleanup." data-tr="Dahili ADB platform araçlarıyla gelen pratik Android sistem temizleme (debloat) aracı.">Clean Android debloating utility with built-in ADB platform tools for quick system cleanup.</p>
+      </div>
+      <span class="card-link">github.com/fawpie/android_debloater →</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>© 2026 fawpie • Built for Samsung Galaxy Tab S9 FE+ (SM-X610) &amp; Android Community</span>
+    <a href="https://github.com/fawpie" rel="me" style="color:#93c5fd;font-weight:600;">github.com/fawpie</a>
+  </footer>
+</div>
+
+<script>
+let lang = (navigator.language || "en").toLowerCase().startsWith("tr") ? "tr" : "en";
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = el.getAttribute(lang === "tr" ? "data-tr" : "data-en");
+  });
+  document.getElementById("langToggle").textContent = lang === "tr" ? "🇬🇧 English" : "🇹🇷 Türkçe";
+}
+function toggleLang() {
+  lang = lang === "tr" ? "en" : "tr";
+  applyLang();
+}
+applyLang();
+</script>
+</body>
+</html>
