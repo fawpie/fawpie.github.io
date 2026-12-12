@@ -1,0 +1,291 @@
+{
+  "generatedAt": "2026-12-12T05:08:52.078Z",
+  "profile": {
+    "login": "fawpie",
+    "name": "fawpie",
+    "bio": "babag",
+    "avatar_url": "https://avatars.githubusercontent.com/u/200572839?v=4",
+    "public_repos": 11,
+    "followers": 4
+  },
+  "repos": [
+    {
+      "name": "veloce-music",
+      "html_url": "https://github.com/fawpie/veloce-music",
+      "homepage": null,
+      "description": "Low-RAM cross-platform YouTube Music client for Android, Desktop (Windows/Linux/macOS), and Chrome/Firefox (GPL-3.0 fork of Metrolist)",
+      "language": "Kotlin",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-12T04:57:15Z",
+      "pushed_at": "2026-12-12T04:55:23Z"
+    },
+    {
+      "name": "galaxy-tab-s9-fe-plus-gsi-fixes",
+      "html_url": "https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "homepage": null,
+      "description": "All-in-One GSI Toolkit & fixes for Samsung Galaxy Tab S9 FE+ Wi-Fi (SM-X610 / Exynos 1380): Bootloop & Wi-Fi panic fix, Dolby Atmos, Auto Game Mode, 90Hz smoothness, SBWC video fix & 8-language KSU WebUI",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-11T20:44:17Z",
+      "pushed_at": "2026-12-11T19:44:39Z"
+    },
+    {
+      "name": "fawpie.github.io",
+      "html_url": "https://github.com/fawpie/fawpie.github.io",
+      "homepage": "https://fawpie.github.io",
+      "description": "Official developer homepage of fawpie — Galaxy Tab S9 FE+ (SM-X610) GSI Toolkit, Cherry Kernel & Android Tools",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-11T20:01:12Z",
+      "pushed_at": "2026-12-11T20:01:07Z"
+    },
+    {
+      "name": "fawpie",
+      "html_url": "https://github.com/fawpie/fawpie",
+      "homepage": null,
+      "description": "GitHub profile README for fawpie — Android Kernel & GSI Developer",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-11T19:59:43Z",
+      "pushed_at": "2026-12-11T20:00:09Z"
+    },
+    {
+      "name": "cherry-kernel-sm-x610",
+      "html_url": "https://github.com/fawpie/cherry-kernel-sm-x610",
+      "homepage": null,
+      "description": "Cherry Kernel for Galaxy Tab S9 FE+ Wi-Fi (SM-X610), One UI 7.0 and multi-choice TWRP installer",
+      "language": "Java",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-11-23T21:07:13Z",
+      "pushed_at": "2026-12-10T00:55:39Z"
+    },
+    {
+      "name": "tulpar-dpi",
+      "html_url": "https://github.com/fawpie/tulpar-dpi",
+      "homepage": null,
+      "description": "Yerel DPI bağlantı uyumluluğu ve DNS aracı · Windows ve Android · Alfa",
+      "language": "Rust",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-11-22T02:54:43Z",
+      "pushed_at": "2026-11-22T03:14:00Z"
+    },
+    {
+      "name": "swp-A.T.L.A.S.",
+      "html_url": "https://github.com/fawpie/swp-A.T.L.A.S.",
+      "homepage": null,
+      "description": "swp-A.T.L.A.S. main",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2025-10-15T16:43:08Z",
+      "pushed_at": "2025-10-15T16:43:03Z"
+    },
+    {
+      "name": "swp-A.T.L.A.S.-format",
+      "html_url": "https://github.com/fawpie/swp-A.T.L.A.S.-format",
+      "homepage": null,
+      "description": "A.T.L.A.S. (Automated Task & Learning System)",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2025-10-09T02:03:29Z",
+      "pushed_at": "2025-10-09T02:03:24Z"
+    },
+    {
+      "name": "android_debloater",
+      "html_url": "https://github.com/fawpie/android_debloater",
+      "homepage": "",
+      "description": "debloater with built in platform tools ",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2025-09-19T18:48:43Z",
+      "pushed_at": "2025-09-19T18:52:49Z"
+    },
+    {
+      "name": "2d_drawing_for_dnb",
+      "html_url": "https://github.com/fawpie/2d_drawing_for_dnb",
+      "homepage": null,
+      "description": "2d drawing space",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2025-09-17T10:36:33Z",
+      "pushed_at": "2025-09-17T10:36:29Z"
+    },
+    {
+      "name": "s21u_kernel",
+      "html_url": "https://github.com/fawpie/s21u_kernel",
+      "homepage": null,
+      "description": null,
+      "language": "C",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2025-02-24T09:22:05Z",
+      "pushed_at": "2025-02-24T09:18:24Z"
+    }
+  ],
+  "commits": [
+    {
+      "repo": "fawpie/veloce-music",
+      "sha": "9515aa74855356d14d2d7d5b2c831fa12cc5a9de",
+      "message": "feat: launch Veloce Music v1.0.0 across Android, Desktop, and Browser Extension",
+      "date": "2026-12-12T04:54:00Z"
+    },
+    {
+      "repo": "fawpie/fawpie.github.io",
+      "sha": "0ba1c7a0f010efb7fc065c2b582be4ea97227ae1",
+      "message": "Launch fawpie.github.io homepage with SEO metadata and sitemap",
+      "date": "2026-12-11T20:01:05Z"
+    },
+    {
+      "repo": "fawpie/fawpie",
+      "sha": "19372e5bda2dd32fa05910e55d8090081ddd3e9c",
+      "message": "Add fawpie GitHub profile README",
+      "date": "2026-12-11T20:00:07Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "1a942b896352667e28f47758475bf715d4b24a89",
+      "message": "Link SHA256SUMS.txt to Releases page",
+      "date": "2026-12-11T19:44:37Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "",
+      "message": "Published release v3.0.0",
+      "date": "2026-12-11T19:44:19Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "f763a761816936139a1c08746caddce63c0d0311",
+      "message": "Add SM-X610 GSI All-in-One Toolkit v1.2.0 (Bootloop/Wi-Fi fix, Dolby Atmos, Auto Game Mode, App Picker, 8-lang WebUI)",
+      "date": "2026-12-11T19:44:10Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "",
+      "message": "Published release v2.2.0",
+      "date": "2026-12-10T18:12:44Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "0135d2b65d707ff517b0db4fea2e649209472303",
+      "message": "Add SM-X610 GSI Media, Codec & Stability Fix module (SBWC, Dolby, vaultkeeper, thermal SEPolicy)",
+      "date": "2026-12-10T18:11:55Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "41c719a5e18a5369c55e207505b778787b503a1b",
+      "message": "Document unresolved boot black-screen / HWC hang and A16 Vulkan notes",
+      "date": "2026-12-10T02:59:42Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "",
+      "message": "Published release v2.1.0",
+      "date": "2026-12-10T02:27:54Z"
+    },
+    {
+      "repo": "fawpie/cherry-kernel-sm-x610",
+      "sha": "bb6cb17d8b061fd945370628ed837579b5dda760",
+      "message": "Document verified Android 16 Evolution X GSI boot in README",
+      "date": "2026-12-10T00:55:36Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "",
+      "message": "Published release v2.0.0",
+      "date": "2026-12-10T00:55:17Z"
+    },
+    {
+      "repo": "fawpie/veloce-music",
+      "sha": "3a454ea1c5e019ade5e0fc0a6e9f5084d4aba727",
+      "message": "revert(player): remove bottom button customization (#5704)",
+      "date": "2026-12-03T15:06:34Z"
+    },
+    {
+      "repo": "fawpie/veloce-music",
+      "sha": "5942561c9d279c4ed363bae07aac296e315fda45",
+      "message": "fix(settings): preserve saved palette choices across updates (#5703)",
+      "date": "2026-12-03T14:58:22Z"
+    },
+    {
+      "repo": "fawpie/veloce-music",
+      "sha": "e6dea6debc936b15de6bb5db3b795a9623b51a28",
+      "message": "fix(wrapped): log statistics snapshot failures (#5694)",
+      "date": "2026-12-03T13:23:40Z"
+    },
+    {
+      "repo": "fawpie/cherry-kernel-sm-x610",
+      "sha": "600d29d491e6f845065723641aa0ce1437b306ee",
+      "message": "Update README.md",
+      "date": "2026-11-26T06:15:27Z"
+    },
+    {
+      "repo": "fawpie/cherry-kernel-sm-x610",
+      "sha": "",
+      "message": "Published release v0.1.0-test.1",
+      "date": "2026-11-23T21:21:18Z"
+    },
+    {
+      "repo": "fawpie/cherry-kernel-sm-x610",
+      "sha": "50c1494624187a8c80ae58cbe23cef5e10c75489",
+      "message": "Publish Cherry Kernel SM-X610 test release sources and documentation",
+      "date": "2026-11-23T21:07:00Z"
+    },
+    {
+      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
+      "sha": "",
+      "message": "Published release v1.2.0",
+      "date": "2026-11-23T10:57:01Z"
+    },
+    {
+      "repo": "fawpie/tulpar-dpi",
+      "sha": "",
+      "message": "Published release android-v0.1.1",
+      "date": "2026-11-22T02:55:21Z"
+    },
+    {
+      "repo": "fawpie/tulpar-dpi",
+      "sha": "",
+      "message": "Published release windows-v0.2.4",
+      "date": "2026-11-22T02:55:19Z"
+    }
+  ],
+  "releases": [
+    {
+      "repo": "galaxy-tab-s9-fe-plus-gsi-fixes",
+      "tag_name": "v3.0.0",
+      "name": "v3.0.0 — SM-X610 GSI All-in-One Toolkit (v1.2.0)",
+      "html_url": "https://github.com/fawpie/galaxy-tab-s9-fe-plus-gsi-fixes/releases/tag/v3.0.0",
+      "published_at": "2026-12-11T19:44:19Z",
+      "body": "## ⭐ SM-X610 GSI All-in-One Toolkit (\u000b1.2.0) — Recommended Single-Module Install\n\nReplaces all separate runtime modules with **one unified KernelSU Next / Magisk module** featuring a built-in **8-language WebUI** (EN / TR / RU / ZH / ES / PT / ID / DE) with be"
+    },
+    {
+      "repo": "android_debloater",
+      "tag_name": "version_1",
+      "name": "v1.0",
+      "html_url": "https://github.com/fawpie/android_debloater/releases/tag/version_1",
+      "published_at": "2025-09-19T18:52:49Z",
+      "body": "[debloater.zip](https://github.com/user-attachments/files/22433043/debloater.zip)\r\n"
+    }
+  ]
+}
