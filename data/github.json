@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T05:27:47.357Z",
+  "generatedAt": "2026-12-12T21:32:14.994Z",
   "profile": {
     "login": "fawpie",
     "name": "fawpie",
@@ -9,7 +9,7 @@
     "followers": 4
   },
   "contributions": {
-    "totalContributions": 25,
+    "totalContributions": 29,
     "weeks": [
       {
         "firstDay": "2025-12-07",
@@ -2021,13 +2021,13 @@
           },
           {
             "date": "2026-11-23",
-            "count": 2,
+            "count": 3,
             "level": 2
           },
           {
             "date": "2026-11-24",
-            "count": 2,
-            "level": 2
+            "count": 1,
+            "level": 1
           },
           {
             "date": "2026-11-25",
@@ -2117,16 +2117,16 @@
           {
             "date": "2026-12-10",
             "count": 6,
-            "level": 4
+            "level": 3
           },
           {
             "date": "2026-12-11",
             "count": 6,
-            "level": 4
+            "level": 3
           },
           {
             "date": "2026-12-12",
-            "count": 5,
+            "count": 9,
             "level": 4
           }
         ]
@@ -2134,6 +2134,18 @@
     ]
   },
   "repos": [
+    {
+      "name": "fawpie.github.io",
+      "html_url": "https://github.com/fawpie/fawpie.github.io",
+      "homepage": "https://fawpie.github.io",
+      "description": "Official developer homepage of fawpie — Galaxy Tab S9 FE+ (SM-X610) GSI Toolkit, Cherry Kernel & Android Tools",
+      "language": "JavaScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-12T06:08:55Z",
+      "pushed_at": "2026-12-12T05:27:48Z"
+    },
     {
       "name": "veloce-music",
       "html_url": "https://github.com/fawpie/veloce-music",
@@ -2144,7 +2156,7 @@
       "forks_count": 0,
       "fork": false,
       "updated_at": "2026-12-12T04:57:15Z",
-      "pushed_at": "2026-12-12T05:11:18Z"
+      "pushed_at": "2026-12-12T06:05:43Z"
     },
     {
       "name": "galaxy-tab-s9-fe-plus-gsi-fixes",
@@ -2157,18 +2169,6 @@
       "fork": false,
       "updated_at": "2026-12-11T20:44:17Z",
       "pushed_at": "2026-12-11T19:44:39Z"
-    },
-    {
-      "name": "fawpie.github.io",
-      "html_url": "https://github.com/fawpie/fawpie.github.io",
-      "homepage": "https://fawpie.github.io",
-      "description": "Official developer homepage of fawpie — Galaxy Tab S9 FE+ (SM-X610) GSI Toolkit, Cherry Kernel & Android Tools",
-      "language": "HTML",
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "fork": false,
-      "updated_at": "2026-12-11T20:01:12Z",
-      "pushed_at": "2026-12-12T05:08:52Z"
     },
     {
       "name": "fawpie",
@@ -2270,6 +2270,30 @@
   "commits": [
     {
       "repo": "fawpie/veloce-music",
+      "sha": "00883bfe9d12ff3f08a581c51ec5c984a033eb66",
+      "message": "fix(desktop,extension): fix onboarding interaction, add Windows installer & full extension parity",
+      "date": "2026-12-12T06:05:42Z"
+    },
+    {
+      "repo": "fawpie/veloce-music",
+      "sha": "9d978403d3119c1daa592b074e51f5ba471af8ab",
+      "message": "fix(ci): resolve release tag accurately on workflow_dispatch",
+      "date": "2026-12-12T05:29:09Z"
+    },
+    {
+      "repo": "fawpie/veloce-music",
+      "sha": "84019a154967cf2d8dba88cd71847d27b09e37c2",
+      "message": "ci(linux): build and attach .deb package alongside AppImage",
+      "date": "2026-12-12T05:28:25Z"
+    },
+    {
+      "repo": "fawpie/fawpie.github.io",
+      "sha": "04ffd857703e0cac96fe243c0dd8f03f5396208c",
+      "message": "feat: retro contribution heatmap, system theme, custom scrollbars, clean headers",
+      "date": "2026-12-12T05:27:47Z"
+    },
+    {
+      "repo": "fawpie/veloce-music",
       "sha": "669ac3834cab841c290a1acf6df628364e868ac1",
       "message": "docs: redesign README with live screenshots and full build guide",
       "date": "2026-12-12T05:11:15Z"
@@ -2363,24 +2387,6 @@
       "sha": "",
       "message": "Published release v2.0.0",
       "date": "2026-12-10T00:55:17Z"
-    },
-    {
-      "repo": "fawpie/veloce-music",
-      "sha": "3a454ea1c5e019ade5e0fc0a6e9f5084d4aba727",
-      "message": "revert(player): remove bottom button customization (#5704)",
-      "date": "2026-12-03T15:06:34Z"
-    },
-    {
-      "repo": "fawpie/veloce-music",
-      "sha": "5942561c9d279c4ed363bae07aac296e315fda45",
-      "message": "fix(settings): preserve saved palette choices across updates (#5703)",
-      "date": "2026-12-03T14:58:22Z"
-    },
-    {
-      "repo": "fawpie/veloce-music",
-      "sha": "e6dea6debc936b15de6bb5db3b795a9623b51a28",
-      "message": "fix(wrapped): log statistics snapshot failures (#5694)",
-      "date": "2026-12-03T13:23:40Z"
     },
     {
       "repo": "fawpie/cherry-kernel-sm-x610",
