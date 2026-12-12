@@ -1,6 +1,8 @@
-/* fawpie.os — Hybrid Live GitHub API + Snapshot Dashboard */
+/* fawpie — Live GitHub Activity & Contribution Dashboard */
 const USERNAME = 'fawpie';
 const SNAPSHOT_URL = 'data/github.json';
+const DEFAULT_BIO =
+  'Building open-source cross-platform apps, Android kernels, GSI toolkits, and lightweight system utilities.';
 
 const LANG_COLORS = {
   Kotlin: '#A97BFF',
@@ -16,13 +18,15 @@ const LANG_COLORS = {
   Java: '#B07219',
 };
 
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
 let state = {
   profile: null,
+  contributions: null,
   repos: [],
   commits: [],
   releases: [],
   generatedAt: null,
-  source: 'snapshot',
   sortBy: 'updated',
   langFilter: 'ALL',
   search: '',
@@ -51,6 +55,11 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function formatDayLabel(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  return `${MONTH_NAMES[(m || 1) - 1]} ${d}, ${y}`;
+}
+
 function updateClock() {
   const el = document.getElementById('os-clock');
   if (!el) return;
@@ -61,37 +70,6 @@ function updateClock() {
 }
 
 function initControls() {
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem('fawpie_theme') || 'dark';
-  const savedCrt = localStorage.getItem('fawpie_crt') || 'on';
-  root.setAttribute('data-theme', savedTheme);
-  root.setAttribute('data-crt', savedCrt);
-
-  const btnTheme = document.getElementById('btn-theme');
-  const btnCrt = document.getElementById('btn-crt');
-
-  const syncButtons = () => {
-    const t = root.getAttribute('data-theme');
-    const c = root.getAttribute('data-crt');
-    btnTheme.textContent = t === 'dark' ? 'PAPER' : 'DARK CRT';
-    btnCrt.textContent = c === 'on' ? 'CRT: ON' : 'CRT: OFF';
-  };
-  syncButtons();
-
-  btnTheme.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'paper' : 'dark';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('fawpie_theme', next);
-    syncButtons();
-  });
-
-  btnCrt.addEventListener('click', () => {
-    const next = root.getAttribute('data-crt') === 'on' ? 'off' : 'on';
-    root.setAttribute('data-crt', next);
-    localStorage.setItem('fawpie_crt', next);
-    syncButtons();
-  });
-
   document.getElementById('repo-search').addEventListener('input', (e) => {
     state.search = e.target.value.trim().toLowerCase();
     renderRepos();
@@ -112,15 +90,14 @@ function initControls() {
 
 function renderAll() {
   renderProfile();
+  renderContributions();
   renderReleases();
   renderCommits();
   renderLangFilters();
   renderRepos();
 
-  const syncLabel = document.getElementById('sync-label');
   const footerUpdated = document.getElementById('footer-updated');
-  syncLabel.textContent = state.source === 'live' ? 'LIVE GITHUB API' : 'SNAPSHOT CACHED';
-  footerUpdated.textContent = `Synced: ${state.generatedAt ? relTime(state.generatedAt) : 'just now'}`;
+  footerUpdated.textContent = `Updated: ${state.generatedAt ? relTime(state.generatedAt) : 'just now'}`;
 }
 
 function renderProfile() {
@@ -128,22 +105,112 @@ function renderProfile() {
   if (p) {
     if (p.avatar_url) document.getElementById('profile-avatar').src = p.avatar_url;
     document.getElementById('profile-name').textContent = p.name || p.login || USERNAME;
-    if (p.bio) document.getElementById('profile-bio').textContent = p.bio;
+    const cleanBio = (p.bio || '').trim();
+    document.getElementById('profile-bio').textContent = cleanBio.length >= 16 ? cleanBio : DEFAULT_BIO;
     document.getElementById('stat-repos').textContent = p.public_repos ?? state.repos.length;
     document.getElementById('stat-followers').textContent = p.followers ?? 0;
   }
   const totalStars = state.repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
   document.getElementById('stat-stars').textContent = totalStars;
 
-  const sortedByPush = [...state.repos].sort((a, b) => new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at));
+  const sortedByPush = [...state.repos].sort(
+    (a, b) => new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at)
+  );
   const latest = sortedByPush[0];
   if (latest) {
     document.getElementById('stat-lastpush').textContent = relTime(latest.pushed_at || latest.updated_at);
     const link = document.getElementById('spotlight-link');
     link.textContent = `${latest.name} (${latest.language || 'Code'}) ↗`;
     link.href = latest.html_url;
-    document.getElementById('spotlight-desc').textContent = latest.description || 'Active open-source development repository.';
+    document.getElementById('spotlight-desc').textContent =
+      latest.description || 'Active open-source development repository.';
   }
+}
+
+function buildFallbackCalendar() {
+  const counts = {};
+  state.commits.forEach((c) => {
+    const day = (c.date || '').slice(0, 10);
+    if (day) counts[day] = (counts[day] || 0) + 1;
+  });
+  const today = new Date();
+  const end = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()));
+  const start = new Date(end);
+  start.setUTCDate(start.getUTCDate() - 364);
+  start.setUTCDate(start.getUTCDate() - start.getUTCDay()); // align to Sunday
+
+  const weeks = [];
+  let total = 0;
+  const cur = new Date(start);
+  while (cur <= end) {
+    const days = [];
+    const firstDay = cur.toISOString().slice(0, 10);
+    for (let d = 0; d < 7; d++) {
+      const iso = cur.toISOString().slice(0, 10);
+      if (cur <= end) {
+        const count = counts[iso] || 0;
+        total += count;
+        const level = count === 0 ? 0 : count === 1 ? 1 : count <= 3 ? 2 : count <= 6 ? 3 : 4;
+        days.push({ date: iso, count, level });
+      }
+      cur.setUTCDate(cur.getUTCDate() + 1);
+    }
+    weeks.push({ firstDay, days });
+  }
+  return { totalContributions: total, weeks };
+}
+
+function renderContributions() {
+  const totalEl = document.getElementById('contrib-total');
+  const monthsEl = document.getElementById('contrib-months');
+  const gridEl = document.getElementById('contrib-grid');
+  const tooltip = document.getElementById('contrib-tooltip');
+
+  const cal = state.contributions?.weeks?.length ? state.contributions : buildFallbackCalendar();
+  totalEl.textContent = `${cal.totalContributions} contributions in the last year`;
+
+  // Month header labels positioned above the week column where a new month begins
+  let lastMonth = -1;
+  monthsEl.innerHTML = cal.weeks
+    .map((w, idx) => {
+      const firstDate = w.days?.[0]?.date || w.firstDay;
+      const month = Number((firstDate || '').split('-')[1]) - 1;
+      let label = '';
+      if (!Number.isNaN(month) && month !== lastMonth) {
+        // Avoid crowded label on the very last partial column
+        if (idx < cal.weeks.length - 1) label = MONTH_NAMES[month];
+        lastMonth = month;
+      }
+      return `<span>${label}</span>`;
+    })
+    .join('');
+
+  gridEl.innerHTML = cal.weeks
+    .map(
+      (w) =>
+        `<div class="contrib-week">${(w.days || [])
+          .map(
+            (d) =>
+              `<span class="cell lvl-${d.level}" data-date="${escapeHtml(d.date)}" data-count="${d.count}"></span>`
+          )
+          .join('')}</div>`
+    )
+    .join('');
+
+  gridEl.onmouseover = (e) => {
+    const cell = e.target.closest('.cell');
+    if (!cell) return;
+    const count = Number(cell.dataset.count || 0);
+    const label = `${count === 0 ? 'No' : count} contribution${count === 1 ? '' : 's'} on ${formatDayLabel(cell.dataset.date)}`;
+    tooltip.textContent = label;
+    tooltip.hidden = false;
+    const rect = cell.getBoundingClientRect();
+    tooltip.style.left = `${Math.min(window.innerWidth - 220, Math.max(8, rect.left - 40))}px`;
+    tooltip.style.top = `${Math.max(8, rect.top - 34)}px`;
+  };
+  gridEl.onmouseleave = () => {
+    tooltip.hidden = true;
+  };
 }
 
 function renderReleases() {
@@ -151,7 +218,7 @@ function renderReleases() {
   const badge = document.getElementById('releases-count');
   badge.textContent = `${state.releases.length} LATEST`;
   if (!state.releases.length) {
-    list.innerHTML = '<div class="skeleton">No public releases detected yet.</div>';
+    list.innerHTML = '<div class="skeleton">No public releases yet.</div>';
     return;
   }
   list.innerHTML = state.releases
@@ -179,7 +246,6 @@ function renderCommits() {
   const badge = document.getElementById('commits-count');
   badge.textContent = `${state.commits.length} EVENTS`;
 
-  // 14-day sparkline buckets
   const buckets = new Array(14).fill(0);
   const nowMs = Date.now();
   state.commits.forEach((c) => {
@@ -188,11 +254,11 @@ function renderCommits() {
   });
   const maxB = Math.max(1, ...buckets);
   strip.innerHTML = buckets
-    .map((n) => `<div class="activity-bar" style="height:${Math.max(14, Math.round((n / maxB) * 100))}%" title="${n} commits"></div>`)
+    .map((n) => `<div class="activity-bar" style="height:${Math.max(14, Math.round((n / maxB) * 100))}%" title="${n} events"></div>`)
     .join('');
 
   if (!state.commits.length) {
-    feed.innerHTML = '<div class="skeleton">No recent public commit events found.</div>';
+    feed.innerHTML = '<div class="skeleton">No recent public activity found.</div>';
     return;
   }
   feed.innerHTML = state.commits
@@ -280,10 +346,30 @@ async function fetchJson(url) {
 async function loadSnapshot() {
   try {
     const snap = await fetchJson(`${SNAPSHOT_URL}?t=${Math.floor(Date.now() / 60000)}`);
-    state = { ...state, ...snap, source: 'snapshot' };
+    state = { ...state, ...snap };
     renderAll();
-  } catch (_) {
-    // Snapshot missing; live API will populate directly.
+  } catch (_) {}
+}
+
+function mergeTodayLiveActivity(events) {
+  if (!state.contributions?.weeks?.length || !events?.length) return;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const liveTodayCount = events.reduce((acc, ev) => {
+    if ((ev.created_at || '').slice(0, 10) !== todayIso) return acc;
+    if (ev.type === 'PushEvent') return acc + (ev.payload?.commits?.length || 1);
+    if (ev.type === 'CreateEvent' || ev.type === 'ReleaseEvent') return acc + 1;
+    return acc;
+  }, 0);
+  if (liveTodayCount <= 0) return;
+
+  for (const w of state.contributions.weeks) {
+    for (const d of w.days || []) {
+      if (d.date === todayIso && liveTodayCount > d.count) {
+        state.contributions.totalContributions += liveTodayCount - d.count;
+        d.count = liveTodayCount;
+        d.level = d.count === 1 ? 1 : d.count <= 3 ? 2 : d.count <= 6 ? 3 : 4;
+      }
+    }
   }
 }
 
@@ -310,7 +396,7 @@ async function refreshLiveFromGitHub() {
         commits.push({
           repo: ev.repo.name,
           sha: '',
-          message: `Created new repository ${ev.repo.name}`,
+          message: `Created repository ${ev.repo.name}`,
           date: ev.created_at,
         });
       } else if (ev.type === 'ReleaseEvent' && ev.payload?.release) {
@@ -323,10 +409,14 @@ async function refreshLiveFromGitHub() {
       }
     }
 
-    // Fetch latest release for top 6 recently updated repos in parallel (low request budget!)
     const topRepos = repos.slice(0, 6);
     const relResults = await Promise.allSettled(
-      topRepos.map((r) => fetchJson(`https://api.github.com/repos/${USERNAME}/${r.name}/releases/latest`).then((rel) => ({ repo: r.name, ...rel })))
+      topRepos.map((r) =>
+        fetchJson(`https://api.github.com/repos/${USERNAME}/${r.name}/releases/latest`).then((rel) => ({
+          repo: r.name,
+          ...rel,
+        }))
+      )
     );
     const liveReleases = relResults
       .filter((x) => x.status === 'fulfilled' && x.value?.tag_name)
@@ -344,12 +434,10 @@ async function refreshLiveFromGitHub() {
     state.repos = repos;
     if (commits.length) state.commits = commits;
     if (liveReleases.length) state.releases = liveReleases;
+    mergeTodayLiveActivity(events);
     state.generatedAt = new Date().toISOString();
-    state.source = 'live';
     renderAll();
-  } catch (_) {
-    // Graceful fallback: keep snapshot rendered cleanly!
-  }
+  } catch (_) {}
 }
 
 document.addEventListener('DOMContentLoaded', async () => {

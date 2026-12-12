@@ -15,9 +15,65 @@ async function gh(url) {
   return res.json();
 }
 
+async function fetchContributionCalendar() {
+  if (!TOKEN) return null;
+  const query = `
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              firstDay
+              contributionDays {
+                date
+                contributionCount
+                contributionLevel
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+  const res = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'User-Agent': 'fawpie-github-pages-snapshot',
+      Authorization: `Bearer ${TOKEN}`,
+    },
+    body: JSON.stringify({ query, variables: { login: USERNAME } }),
+  });
+  if (!res.ok) return null;
+  const json = await res.json();
+  const cal = json?.data?.user?.contributionsCollection?.contributionCalendar;
+  if (!cal) return null;
+
+  const levelMap = {
+    NONE: 0,
+    FIRST_QUARTILE: 1,
+    SECOND_QUARTILE: 2,
+    THIRD_QUARTILE: 3,
+    FOURTH_QUARTILE: 4,
+  };
+  return {
+    totalContributions: cal.totalContributions || 0,
+    weeks: (cal.weeks || []).map((w) => ({
+      firstDay: w.firstDay,
+      days: (w.contributionDays || []).map((d) => ({
+        date: d.date,
+        count: d.contributionCount || 0,
+        level: levelMap[d.contributionLevel] ?? 0,
+      })),
+    })),
+  };
+}
+
 const profile = await gh(`https://api.github.com/users/${USERNAME}`);
 const repos = await gh(`https://api.github.com/users/${USERNAME}/repos?sort=updated&per_page=100`);
 const events = await gh(`https://api.github.com/users/${USERNAME}/events/public?per_page=100`);
+const contributions = await fetchContributionCalendar().catch(() => null);
 
 const commits = [];
 for (const ev of events) {
@@ -47,11 +103,10 @@ for (const ev of events) {
   }
 }
 
-// Also enrich commit feed from recent commits on top 5 active repos if public events are sparse
-if (commits.length < 10) {
-  for (const r of repos.slice(0, 5)) {
+if (commits.length < 15) {
+  for (const r of repos.slice(0, 6)) {
     try {
-      const list = await gh(`https://api.github.com/repos/${USERNAME}/${r.name}/commits?per_page=4`);
+      const list = await gh(`https://api.github.com/repos/${USERNAME}/${r.name}/commits?per_page=5`);
       for (const item of list) {
         if (!commits.some((c) => c.sha === item.sha)) {
           commits.push({
@@ -95,6 +150,7 @@ const out = {
     public_repos: profile.public_repos,
     followers: profile.followers,
   },
+  contributions,
   repos: repos.map((r) => ({
     name: r.name,
     html_url: r.html_url,
@@ -113,4 +169,6 @@ const out = {
 
 fs.mkdirSync('data', { recursive: true });
 fs.writeFileSync(path.join('data', 'github.json'), JSON.stringify(out, null, 2));
-console.log(`Snapshot generated: ${out.repos.length} repos, ${out.commits.length} commits, ${out.releases.length} releases`);
+console.log(
+  `Snapshot generated: ${out.repos.length} repos, ${out.commits.length} commits, ${out.releases.length} releases, ${out.contributions?.totalContributions ?? 0} yearly contributions`
+);

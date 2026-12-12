@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-crt="on">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>fawpie.os — Developer Log, Repos &amp; Releases</title>
-  <meta name="description" content="Retro developer homepage for fawpie — live GitHub commits, repositories, and releases across Android kernels, GSI tools, and cross-platform apps." />
+  <title>fawpie — Open Source Projects &amp; Activity</title>
+  <meta name="description" content="fawpie — open-source developer building cross-platform apps, Android kernels, GSI toolkits, and lightweight software." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=VT323&display=swap" rel="stylesheet" />
@@ -13,92 +13,109 @@
 <body>
   <div class="crt-overlay" aria-hidden="true"></div>
 
-  <header class="os-bar">
-    <div class="os-bar__left">
-      <span class="os-brand">FAWPIE.OS</span>
-      <span class="os-sep">//</span>
-      <span id="sync-pill" class="sync-pill">
-        <span class="sync-dot"></span>
-        <span id="sync-label">BOOTING...</span>
-      </span>
+  <header class="top-bar">
+    <div class="top-bar__left">
+      <a class="brand" href="#">FAWPIE</a>
     </div>
-    <nav class="os-nav" aria-label="Primary">
-      <a href="#overview">ABOUT</a>
-      <a href="#releases">RELEASES</a>
-      <a href="#commits">COMMITS</a>
-      <a href="#repos">REPOS</a>
-    </nav>
-    <div class="os-bar__right">
-      <button id="btn-crt" class="os-btn" type="button" title="Toggle CRT scanlines">CRT: ON</button>
-      <button id="btn-theme" class="os-btn" type="button" title="Switch Dark / Paper theme">PAPER</button>
+    <div class="top-bar__right">
+      <a class="top-link" href="https://github.com/fawpie" target="_blank" rel="noopener">GitHub ↗</a>
       <span id="os-clock" class="os-clock">--:--</span>
     </div>
   </header>
 
   <main class="desk">
-    <!-- WINDOW 1: IDENTITY & LIVE TELEMETRY -->
+    <!-- OVERVIEW + RETRO CONTRIBUTION HEATMAP -->
     <section id="overview" class="win win--hero">
       <div class="win__bar">
         <div class="win__dots"><span></span><span></span><span></span></div>
-        <span class="win__title">ABOUT.TXT — ~/fawpie</span>
-        <span class="win__tag">LIVE GITHUB FEED</span>
+        <span class="win__title">Profile</span>
+        <span class="win__tag">@fawpie</span>
       </div>
-      <div class="win__body hero-grid">
-        <div class="hero-id">
-          <img id="profile-avatar" class="avatar" src="https://github.com/fawpie.png" alt="fawpie avatar" width="96" height="96" />
-          <div class="hero-copy">
-            <div class="kicker">SYSTEM // DEVELOPER PROFILE</div>
-            <h1 id="profile-name">fawpie</h1>
-            <p id="profile-bio" class="bio">
-              Android Kernel, GSI &amp; cross-platform software developer crafting lightweight, low-RAM apps and system tools.
-            </p>
-            <div class="hero-links">
-              <a class="retro-cta retro-cta--primary" href="https://github.com/fawpie" target="_blank" rel="noopener">
-                OPEN GITHUB ↗
+      <div class="win__body">
+        <div class="hero-grid">
+          <div class="hero-id">
+            <img id="profile-avatar" class="avatar" src="https://github.com/fawpie.png" alt="fawpie avatar" width="88" height="88" />
+            <div class="hero-copy">
+              <h1 id="profile-name">fawpie</h1>
+              <p id="profile-bio" class="bio">
+                Building open-source cross-platform apps, Android kernels, GSI toolkits, and lightweight system utilities.
+              </p>
+              <a class="profile-handle" href="https://github.com/fawpie" target="_blank" rel="noopener">
+                github.com/fawpie ↗
               </a>
-              <a class="retro-cta" href="#releases">LATEST RELEASES</a>
-              <a class="retro-cta" href="#commits">COMMIT LOG</a>
+            </div>
+          </div>
+
+          <div class="telemetry">
+            <div class="stat-box">
+              <span class="stat-box__label">PUBLIC REPOS</span>
+              <span id="stat-repos" class="stat-box__val">--</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__label">TOTAL STARS</span>
+              <span id="stat-stars" class="stat-box__val">--</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__label">FOLLOWERS</span>
+              <span id="stat-followers" class="stat-box__val">--</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-box__label">LATEST PUSH</span>
+              <span id="stat-lastpush" class="stat-box__val stat-box__val--sm">--</span>
+            </div>
+            <div class="spotlight" id="spotlight-box">
+              <div class="spotlight__label">NOW BUILDING</div>
+              <a id="spotlight-link" class="spotlight__title" href="https://github.com/fawpie" target="_blank" rel="noopener">Loading...</a>
+              <p id="spotlight-desc" class="spotlight__desc"></p>
             </div>
           </div>
         </div>
 
-        <div class="telemetry">
-          <div class="stat-box">
-            <span class="stat-box__label">PUBLIC REPOS</span>
-            <span id="stat-repos" class="stat-box__val">--</span>
+        <!-- RETRO 52-WEEK CONTRIBUTION HEATMAP -->
+        <div class="contrib-panel">
+          <div class="contrib-head">
+            <span id="contrib-total" class="contrib-total">Loading contributions...</span>
+            <div class="contrib-legend" aria-label="Contribution intensity">
+              <span>Less</span>
+              <i class="cell lvl-0"></i>
+              <i class="cell lvl-1"></i>
+              <i class="cell lvl-2"></i>
+              <i class="cell lvl-3"></i>
+              <i class="cell lvl-4"></i>
+              <span>More</span>
+            </div>
           </div>
-          <div class="stat-box">
-            <span class="stat-box__label">TOTAL STARS</span>
-            <span id="stat-stars" class="stat-box__val">--</span>
+          <div class="contrib-scroll">
+            <div id="contrib-months" class="contrib-months"></div>
+            <div class="contrib-body">
+              <div class="contrib-weekdays" aria-hidden="true">
+                <span></span>
+                <span>Mon</span>
+                <span></span>
+                <span>Wed</span>
+                <span></span>
+                <span>Fri</span>
+                <span></span>
+              </div>
+              <div id="contrib-grid" class="contrib-grid" role="img" aria-label="GitHub contribution heatmap"></div>
+            </div>
           </div>
-          <div class="stat-box">
-            <span class="stat-box__label">FOLLOWERS</span>
-            <span id="stat-followers" class="stat-box__val">--</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-box__label">LATEST PUSH</span>
-            <span id="stat-lastpush" class="stat-box__val stat-box__val--sm">--</span>
-          </div>
-          <div class="spotlight" id="spotlight-box">
-            <div class="spotlight__label">NOW BUILDING</div>
-            <a id="spotlight-link" class="spotlight__title" href="https://github.com/fawpie" target="_blank" rel="noopener">Loading...</a>
-            <p id="spotlight-desc" class="spotlight__desc"></p>
-          </div>
+          <div id="contrib-tooltip" class="contrib-tooltip" hidden></div>
         </div>
       </div>
     </section>
 
-    <!-- TWO-COLUMN ROW: LATEST RELEASES + LIVE COMMIT STREAM -->
+    <!-- TWO-COLUMN ROW: RELEASES + RECENT ACTIVITY -->
     <div class="split-grid">
       <section id="releases" class="win">
         <div class="win__bar">
           <div class="win__dots"><span></span><span></span><span></span></div>
-          <span class="win__title">RELEASES.LOG</span>
-          <span id="releases-count" class="win__tag">AUTO</span>
+          <span class="win__title">Releases</span>
+          <span id="releases-count" class="win__tag">LATEST</span>
         </div>
         <div class="win__body">
           <div id="releases-list" class="release-list">
-            <div class="skeleton">Scanning releases across public repositories...</div>
+            <div class="skeleton">Loading latest releases...</div>
           </div>
         </div>
       </section>
@@ -106,23 +123,23 @@
       <section id="commits" class="win">
         <div class="win__bar">
           <div class="win__dots"><span></span><span></span><span></span></div>
-          <span class="win__title">COMMITS.SH — tail -f activity</span>
-          <span id="commits-count" class="win__tag">LIVE</span>
+          <span class="win__title">Recent Activity</span>
+          <span id="commits-count" class="win__tag">COMMITS</span>
         </div>
         <div class="win__body">
-          <div class="activity-strip" id="activity-strip" aria-label="Recent activity frequency"></div>
+          <div class="activity-strip" id="activity-strip" aria-label="14-day commit frequency"></div>
           <div id="commits-list" class="commit-feed">
-            <div class="skeleton">Streaming public GitHub commit history...</div>
+            <div class="skeleton">Loading recent commits...</div>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- WINDOW 4: FULL REPOSITORY DIRECTORY -->
+    <!-- REPOSITORIES -->
     <section id="repos" class="win">
       <div class="win__bar">
         <div class="win__dots"><span></span><span></span><span></span></div>
-        <span class="win__title">REPOS.DIR — ls -la /fawpie</span>
+        <span class="win__title">Repositories</span>
         <span id="repos-count" class="win__tag">ALL</span>
       </div>
       <div class="win__body">
@@ -135,15 +152,15 @@
         </div>
         <div id="lang-filters" class="lang-filters"></div>
         <div id="repos-grid" class="repos-grid">
-          <div class="skeleton">Indexing public repositories...</div>
+          <div class="skeleton">Loading repositories...</div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="os-footer">
-    <span>fawpie.github.io — Auto-synced via GitHub API + hourly snapshot</span>
-    <span id="footer-updated">Synced: --</span>
+    <span>fawpie.github.io</span>
+    <span id="footer-updated">Updated: --</span>
   </footer>
 
   <script src="app.js" defer></script>
