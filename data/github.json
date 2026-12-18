@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-18T19:28:10.020Z",
+  "generatedAt": "2026-12-18T23:20:25.031Z",
   "profile": {
     "login": "fawpie",
     "name": "fawpie",
     "bio": "babag",
     "avatar_url": "https://avatars.githubusercontent.com/u/200572839?v=4",
-    "public_repos": 11,
+    "public_repos": 12,
     "followers": 4
   },
   "contributions": {
-    "totalContributions": 30,
+    "totalContributions": 31,
     "weeks": [
       {
         "firstDay": "2025-12-14",
@@ -2121,14 +2121,26 @@
           },
           {
             "date": "2026-12-18",
-            "count": 0,
-            "level": 0
+            "count": 1,
+            "level": 1
           }
         ]
       }
     ]
   },
   "repos": [
+    {
+      "name": "telmic-studio",
+      "html_url": "https://github.com/fawpie/telmic-studio",
+      "homepage": null,
+      "description": "Free open-source low-latency Android phone microphone, DeepFilterNet3 48 kHz AI noise suppression & 11-module pro studio DSP mixer for Windows.",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "fork": false,
+      "updated_at": "2026-12-18T21:48:42Z",
+      "pushed_at": "2026-12-18T22:52:52Z"
+    },
     {
       "name": "fawpie.github.io",
       "html_url": "https://github.com/fawpie/fawpie.github.io",
@@ -2139,7 +2151,7 @@
       "forks_count": 0,
       "fork": false,
       "updated_at": "2026-12-12T06:08:55Z",
-      "pushed_at": "2026-12-18T14:39:26Z"
+      "pushed_at": "2026-12-18T19:28:11Z"
     },
     {
       "name": "veloce-music",
@@ -2264,6 +2276,42 @@
   ],
   "commits": [
     {
+      "repo": "fawpie/telmic-studio",
+      "sha": "",
+      "message": "Published release v1.1.0",
+      "date": "2026-12-18T22:52:52Z"
+    },
+    {
+      "repo": "fawpie/telmic-studio",
+      "sha": "41475133fcb5eb6349a3bd03b1ef22a799537c14",
+      "message": "v1.1.0: Pro Multi-Track Audio Editor, MP4/FFmpeg Toolbox, Dual Format Recorder, System Tray, Sleek TopBar & PC Mic/A1 Fix",
+      "date": "2026-12-18T22:49:09Z"
+    },
+    {
+      "repo": "fawpie/telmic-studio",
+      "sha": "b044548282474b81464ae07daf15d6d564e39a26",
+      "message": "Add Windows Setup .exe installer (Inno Setup 6) and custom studio app icon",
+      "date": "2026-12-18T21:55:42Z"
+    },
+    {
+      "repo": "fawpie/telmic-studio",
+      "sha": "",
+      "message": "Published release v1.0.0",
+      "date": "2026-12-18T21:52:09Z"
+    },
+    {
+      "repo": "fawpie/telmic-studio",
+      "sha": "fc84d189c6f72e71e0851619471967efa08aac09",
+      "message": "Initial release v1.0.0: TelMic Studio desktop DSP mixer, DeepFilterNet3 AI & Android app",
+      "date": "2026-12-18T21:48:23Z"
+    },
+    {
+      "repo": "fawpie/fawpie.github.io",
+      "sha": "ed330bd5af8264eff3a05ee9524034c764b523b5",
+      "message": "chore: refresh GitHub activity snapshot",
+      "date": "2026-12-18T19:28:10Z"
+    },
+    {
       "repo": "fawpie/fawpie.github.io",
       "sha": "c27bfa544197fbfc983ae9b066f3e8e61758fe0d",
       "message": "chore: refresh GitHub activity snapshot",
@@ -2286,12 +2334,6 @@
       "sha": "cc20aeef9bb941076a1b243c6aba64257c04b82f",
       "message": "chore: refresh GitHub activity snapshot",
       "date": "2026-12-17T21:45:44Z"
-    },
-    {
-      "repo": "fawpie/fawpie.github.io",
-      "sha": "64f78335ac815270e1878ea75c214685d86600b5",
-      "message": "chore: refresh GitHub activity snapshot",
-      "date": "2026-12-17T17:38:03Z"
     },
     {
       "repo": "fawpie/veloce-music",
@@ -2412,39 +2454,17 @@
       "sha": "50c1494624187a8c80ae58cbe23cef5e10c75489",
       "message": "Publish Cherry Kernel SM-X610 test release sources and documentation",
       "date": "2026-11-23T21:07:00Z"
-    },
-    {
-      "repo": "fawpie/galaxy-tab-s9-fe-plus-gsi-fixes",
-      "sha": "",
-      "message": "Published release v1.2.0",
-      "date": "2026-11-23T10:57:01Z"
-    },
-    {
-      "repo": "fawpie/tulpar-dpi",
-      "sha": "8dd0ce4d7d7d848d00078ae179b38f56cd06776b",
-      "message": "Update README for clarity on future Linux and macOS support",
-      "date": "2026-11-22T03:13:59Z"
-    },
-    {
-      "repo": "fawpie/tulpar-dpi",
-      "sha": "",
-      "message": "Published release android-v0.1.1",
-      "date": "2026-11-22T02:55:21Z"
-    },
-    {
-      "repo": "fawpie/tulpar-dpi",
-      "sha": "",
-      "message": "Published release windows-v0.2.4",
-      "date": "2026-11-22T02:55:19Z"
-    },
-    {
-      "repo": "fawpie/tulpar-dpi",
-      "sha": "6391ca549c7fe4237f818ddbaba825e0185fcd97",
-      "message": "Publish Tulpar DPI Windows and Android alpha source",
-      "date": "2026-11-22T02:54:02Z"
     }
   ],
   "releases": [
+    {
+      "repo": "telmic-studio",
+      "tag_name": "v1.1.0",
+      "name": "TelMic Studio v1.1.0",
+      "html_url": "https://github.com/fawpie/telmic-studio/releases/tag/v1.1.0",
+      "published_at": "2026-12-18T22:52:52Z",
+      "body": "## TelMic Studio v1.1.0 — Pro Multi-Track Audio Editor, MP4 Toolbox & Background System Tray\n\nMajor update transforming **TelMic Studio** into a complete end-to-end studio audio & video toolbox alongside its low-latency Android/PC microphone and DeepFilterNet3"
+    },
     {
       "repo": "veloce-music",
       "tag_name": "v1.1.0",
