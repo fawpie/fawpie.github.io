@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:51:01.334Z",
+  "generatedAt": "2026-12-27T20:20:29.987Z",
   "profile": {
     "login": "fawpie",
     "name": "fawpie",
@@ -2150,7 +2150,7 @@
       "forks_count": 0,
       "fork": false,
       "updated_at": "2026-12-12T06:08:55Z",
-      "pushed_at": "2026-12-27T08:09:20Z"
+      "pushed_at": "2026-12-27T15:51:02Z"
     },
     {
       "name": "veloce-music",
@@ -2275,6 +2275,12 @@
   ],
   "commits": [
     {
+      "repo": "fawpie/fawpie.github.io",
+      "sha": "b604369b2f8c723a002512916c16a1254e08e41b",
+      "message": "chore: refresh GitHub activity snapshot",
+      "date": "2026-12-27T15:51:01Z"
+    },
+    {
       "repo": "fawpie/fwpttl",
       "sha": "0276ecb1a34c620a001096c9e05bc9e9fff95f0f",
       "message": "Fix release workflow: pass --repo to gh release create",
@@ -2309,12 +2315,6 @@
       "sha": "850ab3640922b97db1a9e7e6afd98f67de63c96d",
       "message": "chore: refresh GitHub activity snapshot",
       "date": "2026-12-26T17:16:47Z"
-    },
-    {
-      "repo": "fawpie/fawpie.github.io",
-      "sha": "df0e265f6f1400e48068d366056e60fc56ad49d5",
-      "message": "chore: refresh GitHub activity snapshot",
-      "date": "2026-12-26T11:25:34Z"
     },
     {
       "repo": "fawpie/LensBridge",
